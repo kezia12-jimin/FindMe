@@ -121,12 +121,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Frontend connection
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
+    'https://findme-gni5.onrender.com',
 ]
-
-frontend_url = os.environ.get('FRONTEND_URL')
-if frontend_url:
-    CORS_ALLOWED_ORIGINS.append(frontend_url)
-
 # REST API permissions
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
