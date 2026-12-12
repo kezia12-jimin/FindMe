@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import dj_database_url
+import cloudinary
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -27,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
+    'cloudinary',
     'reports',
 ]
 
@@ -99,7 +101,6 @@ TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True
 
-# Static files
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
@@ -112,23 +113,22 @@ STORAGES = {
     },
 }
 
-# Uploaded media
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+cloudinary.config(secure=True)
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Frontend connection
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'https://findme-gni5.onrender.com',
 ]
-# REST API permissions
+
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.AllowAny',
     ],
 }
 
-# Render HTTPS support
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
