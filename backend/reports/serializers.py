@@ -4,6 +4,7 @@ from .models import MissingPerson, Sighting
 
 
 class MissingPersonSerializer(serializers.ModelSerializer):
+    photo = serializers.SerializerMethodField()
 
     class Meta:
         model = MissingPerson
@@ -36,6 +37,11 @@ class MissingPersonSerializer(serializers.ModelSerializer):
             'contact_person': {'write_only': True},
             'contact_phone': {'write_only': True},
         }
+
+    def get_photo(self, obj):
+        if obj.photo:
+            return obj.photo.url
+        return None
 
 
 class SightingSerializer(serializers.ModelSerializer):
